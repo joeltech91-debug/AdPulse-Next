@@ -3,7 +3,7 @@ import { getSessionUserId } from "@/lib/session";
 
 export const metadata: Metadata = {
   title: "Tracking de liens et analyse de campagnes publicitaires",
-  description: "Raccourcissez vos liens, suivez les clics et conversions, comparez vos campagnes et analysez vos dépenses marketing avec AdPulse.",
+  description: "Bien plus qu'un raccourcisseur de liens : AdPulse suit vos clics, analyse vos campagnes et vous aide à développer votre activité.",
   alternates: { canonical: "/" },
 };
 const features = [
@@ -73,15 +73,22 @@ export default async function HomePage() {
         </div>
       </header>
 
-      <section className="mx-auto grid max-w-7xl items-center gap-14 px-5 pb-24 pt-16 lg:grid-cols-[1.05fr_.95fr] lg:px-8 lg:pt-24">
+      <section className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 pb-24 pt-16 lg:grid-cols-[1.05fr_.95fr] lg:px-8 lg:pt-24">
         <div>
-          <div className="badge badge-primary badge-outline mb-6 gap-2 rounded-full px-3 py-4">● Tracking intelligent · Analytics marketing · Anti-fraude</div>
+          <div className="badge badge-primary badge-outline mb-6 gap-2 rounded-full px-4 py-4 shadow-sm">✦ Tracking intelligent · Analytics marketing · Anti-fraude</div>
           <p className="mb-4 text-sm font-extrabold uppercase tracking-[.22em] text-primary">Vos clics. Vos données. Votre croissance.</p>
           <h1 className="max-w-3xl text-5xl font-black leading-[1.06] tracking-tight sm:text-6xl lg:text-7xl">
-            Chaque clic peut faire grandir votre activité. <span className="text-primary">Mesurez. Comprenez. Convertissez.</span>
+            Bien plus qu'un raccourcisseur de liens. <span className="text-primary">Votre croissance, en un seul outil.</span>
           </h1>
-          <p className="mt-7 max-w-xl text-lg leading-8 text-base-content/65">
-            getAdPulse — Transformez chaque clic en décision rentable. Mesurez vos clics, identifiez vos sources d'acquisition, analysez les pays et les appareils, suivez vos conversions et détectez le trafic suspect depuis un seul tableau de bord.
+          <p className="mt-6 max-w-2xl text-lg font-semibold leading-8 text-base-content/80">
+            Un service multifonction qui ne s’arrête pas à une simple fonctionnalité comme le raccourcissement des liens : nous sommes un allié solide pour faire développer votre business.
+          </p>
+          <a href="https://www.facebook.com/reel/1015169377678415" target="_blank" rel="noopener noreferrer" className="group mt-5 inline-flex items-center gap-3 rounded-2xl border border-primary/20 bg-primary/5 px-4 py-3 text-sm font-bold text-primary transition hover:-translate-y-0.5 hover:bg-primary/10">
+            <span className="grid size-10 place-items-center rounded-xl bg-primary text-primary-content">▶</span>
+            <span><span className="block text-xs font-medium uppercase tracking-wider opacity-70">Découvrez AdPulse en action</span>Voici le lien pour la démo <span aria-hidden>↗</span></span>
+          </a>
+          <p className="mt-6 max-w-xl text-base leading-8 text-base-content/65">
+            Transformez chaque clic en décision plus éclairée. Suivez vos liens en temps réel, identifiez vos sources d’acquisition, comprenez votre audience, mesurez vos conversions et repérez les activités suspectes depuis un tableau de bord unique.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <a href="/inscription" className="btn btn-primary btn-lg rounded-xl px-7">Créer mon compte gratuitement <span aria-hidden>→</span></a>
@@ -157,10 +164,14 @@ export default async function HomePage() {
           <div className="mx-auto mb-12 max-w-2xl text-center">
             <p className="text-sm font-bold uppercase tracking-[.2em] text-primary">Tout au même endroit</p>
             <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Des données qui font avancer votre activité</h2>
-            <p className="mt-4 text-base-content/60">Une chaîne de mesure complète pour les e-commerçants, marketeurs, agences et entreprises : de l'acquisition au clic, jusqu'à la conversion.</p>
+            <p className="mt-4 text-base-content/60">Une plateforme complète pour les e-commerçants, marketeurs, agences et entreprises : de l’acquisition à l’analyse des clics, jusqu’aux conversions.</p>
           </div>
           <div className="grid gap-5 md:grid-cols-3">
             {features.map((feature) => <article key={feature.title} className="card border border-base-300/70 bg-base-100 shadow-sm"><div className="card-body p-7"><span className="grid size-12 place-items-center rounded-2xl bg-primary/10 text-2xl font-bold text-primary">{feature.icon}</span><h3 className="mt-3 text-xl font-bold">{feature.title}</h3><p className="leading-7 text-base-content/60">{feature.text}</p></div></article>)}
+          </div>
+          <div className="mt-10 overflow-hidden rounded-3xl border border-primary/15 bg-gradient-to-r from-primary/10 via-base-200 to-primary/5 px-6 py-8 text-center sm:px-10">
+            <p className="text-xl font-black tracking-tight sm:text-2xl">Tout ce que nous faisons que les simples raccourcisseurs de liens ne peuvent pas faire.</p>
+            <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-base-content/65">Du suivi intelligent à l’analyse des conversions, AdPulse vous donne une vision plus complète de vos performances.</p>
           </div>
         </div>
       </section>
