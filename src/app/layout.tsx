@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { VisitorTracker } from "@/components/visitor-tracker";
 import "./globals.css";
 
 const siteUrl = "https://getadpulse.site";
@@ -64,7 +65,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="fr" data-theme="light">
-      <body>{children}</body>
+      <body>
+        <VisitorTracker />
+        {children}
+      </body>
     </html>
   );
 }
