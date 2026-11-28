@@ -1,0 +1,95 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useState } from "react";
+
+type EventRow = {
+  id: number; sessionId: string; ip: string; eventType: string; page: string;
+  referrer: string | null; userAgent: string | null; country: string | null;
+  region: string | null; city: string | null; details: string | null; createdAt: string;
+};
+
+export default function AdminAuthPage() {
+  const [password, setPassword] = useState("");
+  const [authenticated, setAuthenticated] = useState(false);
+  const [events, setEvents] = useState<EventRow[]>([]);
+  const [ip, setIp] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  const load = useCallback(async (filter = "") => {
+    setLoading(true); setError("");
+    try {
+      const response = await fetch(`/api/adminauth/events?ip=${encodeURIComponent(filter)}`, { cache: "no-store" });
+      if (response.status === 401) { setAuthenticated(false); return; }
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Erreur de chargement");
+      setEvents(data.events || []);
+    } catch (e) { setError(e instanceof Error ? e.message : "Erreur inconnue"); }
+    finally { setLoading(false); }
+  }, []);
+
+  async function login(e: React.FormEvent) {
+    e.preventDefault(); setError("");
+    const response = await fetch("/api/adminauth/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password }) });
+    const data = await response.json();
+    if (!response.ok) { setError(data.error || "Connexion refusée"); return; }
+    setPassword(""); setAuthenticated(true); await load();
+  }
+
+  async function logout() {
+    await fetch("/api/adminauth/login", { method: "DELETE" });
+    setAuthenticated(false); setEvents([]);
+  }
+
+  useEffect(() => { if (authenticated) { void load(); const timer = window.setInterval(() => void load(ip), 30000); return () => window.clearInterval(timer); } }, [authenticated, load, ip]);
+
+  const sessions = useMemo(() => new Set(events.map(e => e.sessionId)).size, [events]);
+  const uniqueIps = useMemo(() => new Set(events.map(e => e.ip)).size, [events]);
+
+  return <main className="min-h-screen bg-slate-950 px-4 py-10 text-slate-100 sm:px-8">
+    <div className="mx-auto max-w-7xl">
+      {!authenticated ? <section className="mx-auto mt-20 max-w-md rounded-3xl border border-white/10 bg-slate-900 p-8 shadow-2xl">
+        <p className="text-sm font-semibold uppercase tracking-[.25em] text-cyan-400">AdPulse · Administration</p>
+        <h1 className="mt-4 text-3xl font-bold">Espace privé</h1>
+        <p className="mt-2 text-slate-400">Connectez-vous pour consulter le parcours des visiteurs.</p>
+        <form onSubmit={login} className="mt-8 space-y-4">
+          <label className="block text-sm text-slate-300" htmlFor="admin-password">Mot de passe administrateur</label>
+          <input id="admin-password" type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} className="w-full rounded-xl border border-white/10 bg-slate-800 px-4 py-3 outline-none focus:border-cyan-400" required />
+          <button className="w-full rounded-xl bg-cyan-500 px-4 py-3 font-bold text-slate-950 hover:bg-cyan-400">Se connecter</button>
+        </form>
+        {error && <p role="alert" className="mt-4 text-sm text-rose-400">{error}</p>}
+      </section> : <>
+        <header className="flex flex-wrap items-center justify-between gap-4">
+          <div><p className="text-sm font-semibold uppercase tracking-[.25em] text-cyan-400">AdPulse · Analytics</p><h1 className="mt-2 text-3xl font-bold sm:text-4xl">Parcours des visiteurs</h1><p className="mt-2 text-slate-400">Historique des pages vues et des interactions enregistrées.</p></div>
+          <button onClick={logout} className="rounded-xl border border-white/15 px-4 py-2 text-sm hover:bg-white/10">Déconnexion</button>
+        </header>
+        <section className="mt-8 grid gap-4 sm:grid-cols-3">
+          {[["Événements", events.length], ["Sessions visibles", sessions], ["Adresses IP", uniqueIps]].map(([label, value]) => <div key={label} className="rounded-2xl border border-white/10 bg-slate-900 p-5"><p className="text-sm text-slate-400">{label}</p><p className="mt-2 text-3xl font-bold">{value}</p></div>)}
+        </section>
+        <section className="mt-8 rounded-2xl border border-white/10 bg-slate-900 p-5">
+          <form onSubmit={e => { e.preventDefault(); void load(ip); }} className="flex flex-col gap-3 sm:flex-row">
+            <input value={ip} onChange={e => setIp(e.target.value)} placeholder="Rechercher une adresse IP exacte" className="min-w-0 flex-1 rounded-xl border border-white/10 bg-slate-800 px-4 py-3 outline-none focus:border-cyan-400" />
+            <button className="rounded-xl bg-cyan-500 px-5 py-3 font-bold text-slate-950">Rechercher</button>
+            <button type="button" onClick={() => { setIp(""); void load(""); }} className="rounded-xl border border-white/15 px-5 py-3">Tout afficher</button>
+          </form>
+          {error && <p className="mt-4 text-sm text-rose-400">{error}</p>}
+          <div className="mt-6 overflow-x-auto">
+            <table className="w-full min-w-[900px] text-left text-sm">
+              <thead className="text-xs uppercase text-slate-400"><tr>{["Date / heure","Adresse IP","Événement","Page","Localisation approx.","Détails / provenance","Navigateur"].map(x => <th key={x} className="border-b border-white/10 px-3 py-3">{x}</th>)}</tr></thead>
+              <tbody>{events.map(row => <tr key={row.id} className="border-b border-white/5 align-top hover:bg-white/[.03]">
+                <td className="whitespace-nowrap px-3 py-3">{new Date(row.createdAt).toLocaleString("fr-FR")}</td>
+                <td className="px-3 py-3 font-mono text-cyan-300">{row.ip}</td>
+                <td className="px-3 py-3">{row.eventType}</td><td className="max-w-xs break-all px-3 py-3">{row.page}</td>
+                <td className="px-3 py-3">{[row.city,row.region,row.country].filter(Boolean).join(", ") || "Indisponible"}</td>
+                <td className="max-w-xs break-all px-3 py-3">{row.details || row.referrer || "—"}</td>
+                <td className="max-w-xs break-words px-3 py-3 text-slate-400">{row.userAgent || "—"}</td>
+              </tr>)}</tbody>
+            </table>
+            {!events.length && <p className="py-12 text-center text-slate-400">{loading ? "Chargement…" : "Aucun événement enregistré pour le moment."}</p>}
+          </div>
+          <p className="mt-4 text-xs text-slate-500">Actualisation automatique toutes les 30 secondes. Les données de géolocalisation dépendent des en-têtes fournis par l’hébergeur.</p>
+        </section>
+      </>}
+    </div>
+  </main>;
+}
