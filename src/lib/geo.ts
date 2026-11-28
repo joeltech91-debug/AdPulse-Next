@@ -2,6 +2,9 @@ import { isIP } from "node:net";
 
 export type ClickGeo = { countryCode: string | null; countryName: string | null; continentCode: string | null };
 const displayNames = new Intl.DisplayNames(["fr"], { type: "region" });
+const COUNTRY_CONTINENTS: Record<string,string> = {DZ:"AF",AO:"AF",BJ:"AF",BW:"AF",BF:"AF",BI:"AF",CV:"AF",CM:"AF",CF:"AF",TD:"AF",KM:"AF",CG:"AF",CD:"AF",CI:"AF",DJ:"AF",EG:"AF",GQ:"AF",ER:"AF",SZ:"AF",ET:"AF",GA:"AF",GM:"AF",GN:"AF",GW:"AF",KE:"AF",LS:"AF",LR:"AF",MG:"AF",MW:"AF",ML:"AF",MR:"AF",MU:"AF",YT:"AF",MA:"AF",MZ:"AF",NA:"AF",NE:"AF",NG:"AF",RE:"AF",RW:"AF",ST:"AF",SN:"AF",SC:"AF",SL:"AF",SO:"AF",ZA:"AF",SS:"AF",SD:"AF",TZ:"AF",TG:"AF",TN:"AF",UG:"AF",EH:"AF",ZM:"AF",ZW:"AF",AL:"EU",AD:"EU",AT:"EU",BY:"EU",BE:"EU",BA:"EU",BG:"EU",HR:"EU",CY:"EU",CZ:"EU",DK:"EU",EE:"EU",FO:"EU",FI:"EU",FR:"EU",DE:"EU",GI:"EU",GR:"EU",GG:"EU",HU:"EU",IS:"EU",IE:"EU",IM:"EU",IT:"EU",JE:"EU",XK:"EU",LV:"EU",LI:"EU",LT:"EU",LU:"EU",MT:"EU",MD:"EU",MC:"EU",ME:"EU",NL:"EU",MK:"EU",NO:"EU",PL:"EU",PT:"EU",RO:"EU",RU:"EU",SM:"EU",RS:"EU",SK:"EU",SI:"EU",ES:"EU",SJ:"EU",SE:"EU",CH:"EU",UA:"EU",GB:"EU",VA:"EU",AX:"EU",AF:"AS",AM:"AS",AZ:"AS",BH:"AS",BD:"AS",BT:"AS",BN:"AS",KH:"AS",CN:"AS",GE:"AS",HK:"AS",IN:"AS",ID:"AS",IR:"AS",IQ:"AS",IL:"AS",JP:"AS",JO:"AS",KZ:"AS",KP:"AS",KR:"AS",KW:"AS",KG:"AS",LA:"AS",LB:"AS",MO:"AS",MY:"AS",MV:"AS",MN:"AS",MM:"AS",NP:"AS",OM:"AS",PK:"AS",PS:"AS",PH:"AS",QA:"AS",SA:"AS",SG:"AS",LK:"AS",SY:"AS",TW:"AS",TJ:"AS",TH:"AS",TL:"AS",TR:"AS",TM:"AS",AE:"AS",UZ:"AS",VN:"AS",YE:"AS",AI:"NA",AG:"NA",AW:"NA",BS:"NA",BB:"NA",BZ:"NA",BM:"NA",BQ:"NA",CA:"NA",KY:"NA",CR:"NA",CU:"NA",CW:"NA",DM:"NA",DO:"NA",SV:"NA",GL:"NA",GD:"NA",GP:"NA",GT:"NA",HT:"NA",HN:"NA",JM:"NA",MQ:"NA",MX:"NA",MS:"NA",NI:"NA",PA:"NA",PR:"NA",BL:"NA",KN:"NA",LC:"NA",MF:"NA",PM:"NA",VC:"NA",SX:"NA",TT:"NA",TC:"NA",US:"NA",VI:"NA",VG:"NA",AR:"SA",BO:"SA",BV:"SA",BR:"SA",CL:"SA",CO:"SA",EC:"SA",FK:"SA",GF:"SA",GY:"SA",PY:"SA",PE:"SA",GS:"SA",SR:"SA",UY:"SA",VE:"SA",AS:"OC",AU:"OC",CX:"OC",CC:"OC",CK:"OC",FJ:"OC",PF:"OC",GU:"OC",KI:"OC",MH:"OC",FM:"OC",NR:"OC",NC:"OC",NZ:"OC",NU:"OC",NF:"OC",MP:"OC",PW:"OC",PG:"OC",PN:"OC",WS:"OC",SB:"OC",TK:"OC",TO:"OC",TV:"OC",UM:"OC",VU:"OC",WF:"OC",AQ:"AN",TF:"AN",HM:"AN"};
+export function continentForCountry(code:string):string|null{return COUNTRY_CONTINENTS[code.trim().toUpperCase()]||null;}
+
 
 function validPublicIp(value: string): boolean {
   const ip = value.trim(), version = isIP(ip);
@@ -19,7 +22,7 @@ function fromCountry(code: string, name?: string | null, continent?: string | nu
   const countryCode = code.trim().toUpperCase();
   if (!/^[A-Z]{2}$/.test(countryCode)) return { countryCode: null, countryName: null, continentCode: null };
   return { countryCode, countryName: name?.trim() || displayNames.of(countryCode) || countryCode,
-    continentCode: continent && /^[A-Z]{2}$/.test(continent) ? continent : null };
+    continentCode: continent && /^[A-Z]{2}$/.test(continent) ? continent : continentForCountry(countryCode) };
 }
 async function lookup(url: string, parse: (data: any) => ClickGeo | null): Promise<ClickGeo | null> {
   const controller = new AbortController();
