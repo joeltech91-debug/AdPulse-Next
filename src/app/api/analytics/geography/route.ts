@@ -1,5 +1,6 @@
 import { getSessionUserId } from "@/lib/session";
 import { db } from "@/lib/db";
+import { continentForCountry } from "@/lib/geo";
 import { jsonError, privateJson } from "@/lib/http";
 import type { RowDataPacket } from "mysql2/promise";
 
@@ -49,7 +50,8 @@ export async function GET() {
     const continentCounts = new Map<string, number>();
     for (const row of rows) {
       if (!row.continentCode) continue;
-      const code = String(row.continentCode);
+      const code = String(row.continentCode || (row.countryCode ? continentForCountry(String(row.countryCode)) : "") || "");
+      if (!code) continue;
       continentCounts.set(code, (continentCounts.get(code) || 0) + Number(row.clicks || 0));
     }
     const continents = [...continentCounts.entries()].map(([code, clicks]) => ({
