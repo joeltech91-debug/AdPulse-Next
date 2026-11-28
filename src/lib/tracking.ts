@@ -15,8 +15,9 @@ export async function recordClick(request: Request, slug: string, userId: string
   // Do not include User-Agent in the short-window deduplication key: iOS link
   // previews and the actual Safari navigation can use different UA strings.
   const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0].trim();
-  const ip = forwarded || request.headers.get("cf-connecting-ip")?.trim() ||
-    request.headers.get("x-real-ip")?.trim() || "unknown";
+  const ip = request.headers.get("cf-connecting-ip")?.trim() ||
+    request.headers.get("true-client-ip")?.trim() ||
+    request.headers.get("x-real-ip")?.trim() || forwarded || "unknown";
   const bot = isBot(ua), { visitor, ip: ipHash } = hashes(ip, ua);
   const dedupColumn = ip !== "unknown" ? "ip_hash" : "visitor_hash";
   const dedupHash = ip !== "unknown" ? ipHash : visitor;
