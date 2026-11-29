@@ -28,6 +28,7 @@ export function VisitorTracker() {
     const send = (eventType: string, details?: string) => {
       if (!active) return;
       const payload = JSON.stringify({
+        consent: true,
         sessionId: getSessionId(),
         eventType,
         page: window.location.pathname + window.location.search,
