@@ -12,6 +12,7 @@ function getIp(request: Request) {
 export async function POST(request: Request) {
   try {
     const body = await request.json();
+    if (body?.consent !== true) return NextResponse.json({ error: "Consentement analytique requis." }, { status: 403 });
     const sessionId = typeof body.sessionId === "string" ? body.sessionId.slice(0, 80) : "";
     const eventType = typeof body.eventType === "string" ? body.eventType.slice(0, 40) : "";
     const page = typeof body.page === "string" ? body.page.slice(0, 500) : "/";
