@@ -14,10 +14,14 @@ export async function recordClick(request: Request, slug: string, userId: string
   // Render/proxies may forward the client address through different headers.
   // Do not include User-Agent in the short-window deduplication key: iOS link
   // previews and the actual Safari navigation can use different UA strings.
-  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0].trim();
+  // Hosting proxies may expose the visitor IP under different headers.
+  // Prefer headers injected by the trusted edge; x-forwarded-for is the fallback.
+  const forwarded = request.headers.get("x-forwarded-for")?.split(",").map(v => v.trim()).find(Boolean);
   const ip = request.headers.get("cf-connecting-ip")?.trim() ||
     request.headers.get("true-client-ip")?.trim() ||
-    request.headers.get("x-real-ip")?.trim() || forwarded || "unknown";
+    request.headers.get("x-real-ip")?.trim() ||
+    request.headers.get("x-vercel-forwarded-for")?.split(",")[0].trim() ||
+    forwarded || "unknown";
   const bot = isBot(ua), { visitor, ip: ipHash } = hashes(ip, ua);
   const dedupColumn = ip !== "unknown" ? "ip_hash" : "visitor_hash";
   const dedupHash = ip !== "unknown" ? ipHash : visitor;
