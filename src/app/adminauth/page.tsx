@@ -2,7 +2,9 @@
 
 import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 
-type GeoRow = { country: string; clicks: number; sessions: number };\n\ntype EventRow = {
+type GeoRow = { country: string; clicks: number; sessions: number };
+
+type EventRow = {
   id: number; sessionId: string; ip: string; eventType: string; page: string;
   referrer: string | null; userAgent: string | null; country: string | null;
   region: string | null; city: string | null; details: string | null; createdAt: string;
@@ -11,7 +13,9 @@ type GeoRow = { country: string; clicks: number; sessions: number };\n\ntype Eve
 export default function AdminAuthPage() {
   const [password, setPassword] = useState("");
   const [authenticated, setAuthenticated] = useState(false);
-  const [events, setEvents] = useState<EventRow[]>([]);\n  const [geography, setGeography] = useState<GeoRow[]>([]);\n  const [clickTotals, setClickTotals] = useState({ total: 0, unknown: 0 });
+  const [events, setEvents] = useState<EventRow[]>([]);
+  const [geography, setGeography] = useState<GeoRow[]>([]);
+  const [clickTotals, setClickTotals] = useState({ total: 0, unknown: 0 });
   const [ip, setIp] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -24,7 +28,9 @@ export default function AdminAuthPage() {
       if (response.status === 401) { setAuthenticated(false); return; }
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Erreur de chargement");
-      setEvents(data.events || []);\n      setGeography(data.geography || []);\n      setClickTotals({ total: Number(data.clickTotals?.total || 0), unknown: Number(data.clickTotals?.unknown || 0) });
+      setEvents(data.events || []);
+      setGeography(data.geography || []);
+      setClickTotals({ total: Number(data.clickTotals?.total || 0), unknown: Number(data.clickTotals?.unknown || 0) });
     } catch (e) { setError(e instanceof Error ? e.message : "Erreur inconnue"); }
     finally { setLoading(false); }
   }, []);
@@ -67,6 +73,13 @@ export default function AdminAuthPage() {
         </header>
         <section className="mt-8 grid gap-4 sm:grid-cols-3">
           {[["Événements", events.length], ["Sessions visibles", sessions], ["Adresses IP", uniqueIps]].map(([label, value]) => <div key={label} className="rounded-2xl border border-white/10 bg-slate-900 p-5"><p className="text-sm text-slate-400">{label}</p><p className="mt-2 text-3xl font-bold">{value}</p></div>)}
+        </section>
+        <section className="mt-8 rounded-2xl border border-white/10 bg-slate-900 p-5">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+            <div><h2 className="text-xl font-bold">Pays d’origine des clics</h2><p className="mt-1 text-sm text-slate-400">Pays estimé par adresse IP pour les visiteurs ayant accepté les statistiques.</p></div>
+            <p className="text-sm text-slate-300">{clickTotals.total} clic(s) · {clickTotals.unknown} pays inconnu(s)</p>
+          </div>
+          {geography.length ? <div className="mb-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{geography.map(row => <div key={row.country} className="rounded-xl border border-white/10 bg-slate-800/70 p-4"><div className="flex items-center justify-between gap-3"><span className="font-semibold">{row.country}</span><span className="text-cyan-300">{Number(row.clicks)} clic(s)</span></div><p className="mt-1 text-xs text-slate-400">{Number(row.sessions)} session(s)</p><div className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-700"><div className="h-full rounded-full bg-cyan-400" style={{ width: `${clickTotals.total ? Math.min(100, Number(row.clicks) / clickTotals.total * 100) : 0}%` }} /></div></div>)}</div> : <p className="mb-6 text-sm text-slate-400">Aucun clic géolocalisé pour le moment. Les nouveaux clics seront enrichis après leur enregistrement.</p>}
         </section>
         <section className="mt-8 rounded-2xl border border-white/10 bg-slate-900 p-5">
           <form onSubmit={e => { e.preventDefault(); void load(ip); }} className="flex flex-col gap-3 sm:flex-row">
