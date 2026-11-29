@@ -71,7 +71,7 @@ export default function AnalyticsPage(){
       {!geography.countries.length&&<p className="text-sm text-base-content/60">Les pays seront affichés dès que leur localisation sera disponible.</p>}
      </div></div>
     </div>:<p className="rounded-xl bg-base-200 px-4 py-8 text-center text-sm text-base-content/65">Les données géographiques apparaîtront à mesure que vos prochains clics seront enregistrés.</p>}
-    <p className="mt-4 text-xs text-base-content/50">Les pourcentages sont calculés sur l'ensemble des clics valides. Les clics historiques antérieurs à cette fonction et les localisations indisponibles sont indiqués comme non déterminés. La localisation est approximative (pays), jamais une adresse précise. Pour estimer le pays, l’adresse IP est transmise temporairement au service de géolocalisation ipwho.is ; elle n’est pas enregistrée en clair par AdPulse.</p>
+    <p className="mt-4 text-xs text-base-content/50">Les pourcentages sont calculés sur l'ensemble des clics valides. Les clics historiques antérieurs à cette fonction et les localisations indisponibles sont indiqués comme non déterminés. La localisation est approximative (pays), jamais une adresse précise. L’IP est utilisée temporairement par plusieurs fournisseurs de géolocalisation en secours ; AdPulse n’enregistre pas l’adresse IP en clair dans les événements de clic.</p>
    </section>
    <section className={card+" mb-5"}>
     <div className="mb-4"><p className="text-xs font-bold uppercase tracking-widest text-primary">Pilotage publicitaire</p><h2 className="text-xl font-bold">Efficacité de vos campagnes</h2><p className="mt-1 text-sm text-base-content/60">CTR, coût par clic, coût par acquisition et retour sur dépenses, calculés à partir de vos données.</p></div>
