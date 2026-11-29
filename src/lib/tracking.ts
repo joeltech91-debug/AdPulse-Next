@@ -1,7 +1,7 @@
 import { db } from "@/lib/db";
 import { createHash } from "node:crypto";
 import { after } from "next/server";
-import { locateClick } from "@/lib/geo";
+import { locateClick, ensureClickGeoSchema } from "@/lib/geo";
 import type { ResultSetHeader, RowDataPacket } from "mysql2/promise";
 
 const BOT = /bot|crawler|spider|slurp|archiver|scanner|facebookexternalhit|facebot|meta-external|whatsapp|skypeuripreview|embedly|preview|curl|wget|python-requests|aiohttp|httpx|go-http-client|okhttp|headlesschrome|phantomjs|selenium|puppeteer|postman|insomnia/i;
@@ -97,6 +97,7 @@ export async function recordClick(request: Request, slug: string, userId: string
     const eventId = geoEventId;
     after(async () => {
       try {
+        await ensureClickGeoSchema();
         const geo = await locateClick(request, ip);
         if (!geo.countryCode) return;
         await db.execute(
