@@ -1,4 +1,27 @@
 import { isIP } from "node:net";
+import { db } from "@/lib/db";
+
+let geoSchemaReady: Promise<void> | null = null;
+
+export async function ensureClickGeoSchema(): Promise<void> {
+  if (!geoSchemaReady) {
+    geoSchemaReady = (async () => {
+      const [columns] = await db.execute<any[]>(
+        "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='tracker_events' AND COLUMN_NAME IN ('geo_country_code','geo_country_name','geo_continent_code')"
+      );
+      const existing = new Set(columns.map((row: any) => String(row.COLUMN_NAME)));
+      if (!existing.has("geo_country_code")) await db.execute("ALTER TABLE tracker_events ADD COLUMN geo_country_code CHAR(2) NULL");
+      if (!existing.has("geo_country_name")) await db.execute("ALTER TABLE tracker_events ADD COLUMN geo_country_name VARCHAR(100) NULL");
+      if (!existing.has("geo_continent_code")) await db.execute("ALTER TABLE tracker_events ADD COLUMN geo_continent_code CHAR(2) NULL");
+      const [indexes] = await db.execute<any[]>(
+        "SELECT INDEX_NAME FROM INFORMATION_SCHEMA.STATISTICS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='tracker_events' AND INDEX_NAME='idx_tracker_events_user_geo'"
+      );
+      if (!indexes.length) await db.execute("CREATE INDEX idx_tracker_events_user_geo ON tracker_events (user_id, event_type, is_bot, is_duplicate, geo_country_code)");
+    })().catch(error => { geoSchemaReady = null; throw error; });
+  }
+  await geoSchemaReady;
+}
+
 
 export type ClickGeo = {
   countryCode: string | null;
