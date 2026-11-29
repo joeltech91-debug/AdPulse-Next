@@ -46,6 +46,7 @@ export default function AdminAuthPage() {
 
   const sessions = useMemo(() => new Set(events.map(e => e.sessionId)).size, [events]);
   const uniqueIps = useMemo(() => new Set(events.map(e => e.ip)).size, [events]);
+  const ipRows = useMemo(() => Array.from(new Map(events.slice().reverse().map(event => [event.ip, event])).values()).reverse(), [events]);
 
   return <main className="min-h-screen bg-slate-950 px-4 py-10 text-slate-100 sm:px-8">
     <div className="mx-auto max-w-7xl">
@@ -76,8 +77,8 @@ export default function AdminAuthPage() {
           {error && <p className="mt-4 text-sm text-rose-400">{error}</p>}
           <div className="mt-6 overflow-x-auto">
             <table className="w-full min-w-[900px] text-left text-sm">
-              <thead className="text-xs uppercase text-slate-400"><tr>{["Date / heure","Adresse IP","Événement","Page","Localisation approx.","Détails / provenance","Navigateur"].map(x => <th key={x} className="border-b border-white/10 px-3 py-3">{x}</th>)}</tr></thead>
-              <tbody>{events.map(row => <Fragment key={row.id}><tr className="border-b border-white/5 align-top hover:bg-white/[.03]">
+              <thead className="text-xs uppercase text-slate-400"><tr>{["Dernière activité","Adresse IP · cliquer pour le parcours","Dernier événement","Dernière page","Localisation approx.","Détails / provenance","Navigateur"].map(x => <th key={x} className="border-b border-white/10 px-3 py-3">{x}</th>)}</tr></thead>
+              <tbody>{ipRows.map(row => <Fragment key={row.ip}><tr className="border-b border-white/5 align-top hover:bg-white/[.03]">
                 <td className="whitespace-nowrap px-3 py-3">{new Date(row.createdAt).toLocaleString("fr-FR")}</td>
                 <td className="px-3 py-3"><button type="button" onClick={() => setExpandedIp(expandedIp === row.ip ? null : row.ip)} className="font-mono text-cyan-300 underline decoration-dotted underline-offset-4">{row.ip}</button></td>
                 <td className="px-3 py-3">{row.eventType}</td><td className="max-w-xs break-all px-3 py-3">{row.page}</td>
