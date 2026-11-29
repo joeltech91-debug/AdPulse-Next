@@ -49,7 +49,7 @@ export async function GET() {
     }));
     const continentCounts = new Map<string, number>();
     for (const row of rows) {
-      if (!row.continentCode) continue;
+      // Older events may have a country but no stored continent; derive it.
       const code = String(row.continentCode || (row.countryCode ? continentForCountry(String(row.countryCode)) : "") || "");
       if (!code) continue;
       continentCounts.set(code, (continentCounts.get(code) || 0) + Number(row.clicks || 0));
