@@ -15,6 +15,7 @@ export default function AdminAuthPage() {
   const [ip, setIp] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [expandedIp, setExpandedIp] = useState<string | null>(null);
 
   const load = useCallback(async (filter = "") => {
     setLoading(true); setError("");
@@ -78,12 +79,25 @@ export default function AdminAuthPage() {
               <thead className="text-xs uppercase text-slate-400"><tr>{["Date / heure","Adresse IP","Événement","Page","Localisation approx.","Détails / provenance","Navigateur"].map(x => <th key={x} className="border-b border-white/10 px-3 py-3">{x}</th>)}</tr></thead>
               <tbody>{events.map(row => <tr key={row.id} className="border-b border-white/5 align-top hover:bg-white/[.03]">
                 <td className="whitespace-nowrap px-3 py-3">{new Date(row.createdAt).toLocaleString("fr-FR")}</td>
-                <td className="px-3 py-3 font-mono text-cyan-300">{row.ip}</td>
+                <td className="px-3 py-3"><button type="button" onClick={() => setExpandedIp(expandedIp === row.ip ? null : row.ip)} className="font-mono text-cyan-300 underline decoration-dotted underline-offset-4">{row.ip}</button></td>
                 <td className="px-3 py-3">{row.eventType}</td><td className="max-w-xs break-all px-3 py-3">{row.page}</td>
                 <td className="px-3 py-3">{[row.city,row.region,row.country].filter(Boolean).join(", ") || "Indisponible"}</td>
                 <td className="max-w-xs break-all px-3 py-3">{row.details || row.referrer || "—"}</td>
                 <td className="max-w-xs break-words px-3 py-3 text-slate-400">{row.userAgent || "—"}</td>
-              </tr>)}</tbody>
+              </tr>
+              {expandedIp === row.ip && <tr className="bg-slate-950/70"><td colSpan={7} className="px-5 py-4">
+                <h3 className="mb-3 font-semibold text-cyan-300">Actions enregistrées pour cette adresse IP</h3>
+                <ol className="space-y-3 border-l border-cyan-500/30 pl-4">
+                  {events.filter(event => event.ip === row.ip).slice().sort((a,b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()).map(event => <li key={event.id}>
+                    <p className="text-xs text-slate-400">{new Date(event.createdAt).toLocaleString("fr-FR")} · {event.eventType}</p>
+                    <p className="break-all text-slate-200">{event.page}</p>
+                    {event.details && <p className="text-sm text-slate-400">Action : {event.details}</p>}
+                    <p className="text-xs text-slate-500">Session : {event.sessionId}</p>
+                  </li>)}
+                </ol>
+                <p className="mt-3 text-xs text-slate-500">Une adresse IP peut être partagée par plusieurs personnes. Le détail correspond aux événements consentis enregistrés depuis cette IP.</p>
+              </td></tr>}
+              )}</tbody>
             </table>
             {!events.length && <p className="py-12 text-center text-slate-400">{loading ? "Chargement…" : "Aucun événement enregistré pour le moment."}</p>}
           </div>
