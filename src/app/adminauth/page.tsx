@@ -2,7 +2,7 @@
 
 import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 
-type EventRow = {
+type GeoRow = { country: string; clicks: number; sessions: number };\n\ntype EventRow = {
   id: number; sessionId: string; ip: string; eventType: string; page: string;
   referrer: string | null; userAgent: string | null; country: string | null;
   region: string | null; city: string | null; details: string | null; createdAt: string;
@@ -11,7 +11,7 @@ type EventRow = {
 export default function AdminAuthPage() {
   const [password, setPassword] = useState("");
   const [authenticated, setAuthenticated] = useState(false);
-  const [events, setEvents] = useState<EventRow[]>([]);
+  const [events, setEvents] = useState<EventRow[]>([]);\n  const [geography, setGeography] = useState<GeoRow[]>([]);\n  const [clickTotals, setClickTotals] = useState({ total: 0, unknown: 0 });
   const [ip, setIp] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -24,7 +24,7 @@ export default function AdminAuthPage() {
       if (response.status === 401) { setAuthenticated(false); return; }
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Erreur de chargement");
-      setEvents(data.events || []);
+      setEvents(data.events || []);\n      setGeography(data.geography || []);\n      setClickTotals({ total: Number(data.clickTotals?.total || 0), unknown: Number(data.clickTotals?.unknown || 0) });
     } catch (e) { setError(e instanceof Error ? e.message : "Erreur inconnue"); }
     finally { setLoading(false); }
   }, []);
@@ -39,7 +39,7 @@ export default function AdminAuthPage() {
 
   async function logout() {
     await fetch("/api/adminauth/login", { method: "DELETE" });
-    setAuthenticated(false); setEvents([]);
+    setAuthenticated(false); setEvents([]); setGeography([]); setClickTotals({ total: 0, unknown: 0 });
   }
 
   useEffect(() => { if (authenticated) { void load(); const timer = window.setInterval(() => void load(ip), 30000); return () => window.clearInterval(timer); } }, [authenticated, load, ip]);
@@ -102,7 +102,7 @@ export default function AdminAuthPage() {
             </table>
             {!events.length && <p className="py-12 text-center text-slate-400">{loading ? "Chargement…" : "Aucun événement enregistré pour le moment."}</p>}
           </div>
-          <p className="mt-4 text-xs text-slate-500">Actualisation automatique toutes les 30 secondes. Les données de géolocalisation dépendent des en-têtes fournis par l’hébergeur.</p>
+          <p className="mt-4 text-xs text-slate-500">Actualisation automatique toutes les 30 secondes. Le pays est estimé à partir de l’adresse IP (pas de localisation précise) et peut rester inconnu pour certaines connexions, VPN ou réseaux privés.</p>
         </section>
       </>}
     </div>
