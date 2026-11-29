@@ -1,6 +1,6 @@
 import { getSessionUserId } from "@/lib/session";
 import { db } from "@/lib/db";
-import { continentForCountry } from "@/lib/geo";
+import { continentForCountry, ensureClickGeoSchema } from "@/lib/geo";
 import { jsonError, privateJson } from "@/lib/http";
 import type { RowDataPacket } from "mysql2/promise";
 
@@ -13,6 +13,7 @@ export async function GET() {
   const userId = await getSessionUserId();
   if (!userId) return jsonError("unauthorized", 401);
   try {
+    await ensureClickGeoSchema();
     const [plan] = await db.execute<RowDataPacket[]>(
       "SELECT analytics_enabled FROM user_subscriptions WHERE user_id=? AND status='active' AND (expires_at IS NULL OR expires_at>NOW())",
       [userId]
