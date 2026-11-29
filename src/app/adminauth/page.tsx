@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 
 type EventRow = {
   id: number; sessionId: string; ip: string; eventType: string; page: string;
@@ -77,7 +77,7 @@ export default function AdminAuthPage() {
           <div className="mt-6 overflow-x-auto">
             <table className="w-full min-w-[900px] text-left text-sm">
               <thead className="text-xs uppercase text-slate-400"><tr>{["Date / heure","Adresse IP","Événement","Page","Localisation approx.","Détails / provenance","Navigateur"].map(x => <th key={x} className="border-b border-white/10 px-3 py-3">{x}</th>)}</tr></thead>
-              <tbody>{events.map(row => <tr key={row.id} className="border-b border-white/5 align-top hover:bg-white/[.03]">
+              <tbody>{events.map(row => <Fragment key={row.id}><tr className="border-b border-white/5 align-top hover:bg-white/[.03]">
                 <td className="whitespace-nowrap px-3 py-3">{new Date(row.createdAt).toLocaleString("fr-FR")}</td>
                 <td className="px-3 py-3"><button type="button" onClick={() => setExpandedIp(expandedIp === row.ip ? null : row.ip)} className="font-mono text-cyan-300 underline decoration-dotted underline-offset-4">{row.ip}</button></td>
                 <td className="px-3 py-3">{row.eventType}</td><td className="max-w-xs break-all px-3 py-3">{row.page}</td>
@@ -97,7 +97,7 @@ export default function AdminAuthPage() {
                 </ol>
                 <p className="mt-3 text-xs text-slate-500">Une adresse IP peut être partagée par plusieurs personnes. Le détail correspond aux événements consentis enregistrés depuis cette IP.</p>
               </td></tr>}
-              )}</tbody>
+              </Fragment>)}</tbody>
             </table>
             {!events.length && <p className="py-12 text-center text-slate-400">{loading ? "Chargement…" : "Aucun événement enregistré pour le moment."}</p>}
           </div>
