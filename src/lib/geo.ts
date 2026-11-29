@@ -93,7 +93,7 @@ export async function locateClick(request: Request, ip: string): Promise<ClickGe
       d => !d.error ? makeGeo(d.country_code, d.country_name, d.continent_code) : null
     ),
     () => lookup(
-      "https://freeipapi.com/api/json/" + encodeURIComponent(ip),
+      "https://free.freeipapi.com/api/v1/json/" + encodeURIComponent(ip),
       d => makeGeo(d.countryCode, d.countryName, d.continentCode)
     ),
   ];
