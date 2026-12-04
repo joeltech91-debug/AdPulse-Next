@@ -3,7 +3,7 @@
 import GoogleSignIn from "@/components/google-sign-in";
 import FacebookSignIn from "@/components/facebook-sign-in";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const fieldClass = "mt-2 block min-h-12 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-base text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-violet-500 focus:bg-white focus:ring-4 focus:ring-violet-100";
 
@@ -16,6 +16,11 @@ export default function RegisterPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [premiumPromo, setPremiumPromo] = useState(false);
+
+  useEffect(() => {
+    setPremiumPromo(new URLSearchParams(window.location.search).get("offre") === "premium30");
+  }, []);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -45,7 +50,7 @@ export default function RegisterPage() {
         };
         throw new Error(messages[d.error] || "Impossible de créer le compte pour le moment.");
       }
-      window.location.assign("/dashboard");
+      window.location.assign(d.promoApplied ? "/dashboard?promo=activated" : "/dashboard");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Une erreur est survenue.");
     } finally {
@@ -90,6 +95,7 @@ export default function RegisterPage() {
                 <span className="rounded-full bg-violet-50 px-3 py-2">✓ Sans carte bancaire</span>
               </div>
             </header>
+            {premiumPromo && <div className="mb-5 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-4 text-sm text-emerald-950"><p className="font-bold">🎁 Votre invitation Premium est activée</p><p className="mt-1 leading-6">Créez votre compte et profitez de 30 jours du forfait Advanced (valeur 19 $), sans carte bancaire et sans renouvellement automatique.</p></div>}
             {error && <div role="alert" className="mb-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium leading-6 text-rose-800">{error}</div>}
             <form onSubmit={submit} className="space-y-4">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

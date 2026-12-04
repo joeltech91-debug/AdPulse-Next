@@ -5,6 +5,7 @@ import type { RowDataPacket } from "mysql2/promise";
 import { db } from "@/lib/db";
 import { ensureUserSubscription } from "@/lib/subscriptions";
 import { createSession } from "@/lib/session";
+import { claimPremium30Promo } from "@/lib/promotions";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -30,6 +31,7 @@ export async function GET(request: Request) {
   const returnedState = url.searchParams.get("state");
   const jar = await cookies();
   const expectedState = jar.get("adpulse_facebook_oauth_state")?.value;
+  const hasPromo = jar.get("adpulse_premium30")?.value === "PREMIUM30";
   jar.delete("adpulse_facebook_oauth_state");
 
   if (url.searchParams.has("error")) return loginError(appOrigin, "facebook_cancelled");
@@ -68,6 +70,7 @@ export async function GET(request: Request) {
       [email],
     );
     let userId = String(users[0]?.id || "");
+    let promoApplied = false;
 
     if (!userId) {
       userId = randomBytes(32).toString("hex");
@@ -86,6 +89,7 @@ export async function GET(request: Request) {
           "INSERT INTO user_subscriptions (user_id,plan,status,links_limit,clicks_limit,clicks_used,analytics_enabled,period_started_at) VALUES (?,'free','active',1,30,0,FALSE,NOW())",
           [userId],
         );
+        if (hasPromo) promoApplied = await claimPremium30Promo(connection, userId, email);
         await connection.commit();
       } catch (error) {
         await connection.rollback();
@@ -97,7 +101,8 @@ export async function GET(request: Request) {
 
     await ensureUserSubscription(userId);
     await createSession(userId);
-    return NextResponse.redirect(new URL("/dashboard", appOrigin));
+    jar.delete("adpulse_premium30");
+    return NextResponse.redirect(new URL(promoApplied ? "/dashboard?promo=activated" : "/dashboard", appOrigin));
   } catch (error) {
     console.error("Facebook authentication failed", error);
     return loginError(appOrigin, "facebook_login_failed");
