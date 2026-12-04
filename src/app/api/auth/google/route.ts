@@ -1,4 +1,6 @@
 import { ensureUserSubscription } from "@/lib/subscriptions";
+import { claimPremium30Promo } from "@/lib/promotions";
+import { cookies } from "next/headers";
 import { randomBytes } from "node:crypto";
 import { db } from "@/lib/db";
 import { createSession, isSessionConfigured } from "@/lib/session";
@@ -47,6 +49,9 @@ export async function POST(request: Request) {
     }
 
     const email = claims.email.trim().toLowerCase();
+    const jar = await cookies();
+    const hasPromo = jar.get("adpulse_premium30")?.value === "PREMIUM30";
+    let promoApplied = false;
     const [found] = await db.execute<RowDataPacket[]>(
       "SELECT id FROM user_Tracker_Link WHERE email=? LIMIT 1",
       [email],
@@ -69,6 +74,7 @@ export async function POST(request: Request) {
           "INSERT INTO user_subscriptions (user_id,plan,status,links_limit,clicks_limit,clicks_used,analytics_enabled,period_started_at) VALUES (?,'free','active',1,30,0,FALSE,NOW())",
           [userId],
         );
+        if (hasPromo) promoApplied = await claimPremium30Promo(conn, userId, email);
         await conn.commit();
       } catch (error) {
         await conn.rollback();
@@ -80,7 +86,8 @@ export async function POST(request: Request) {
 
     await ensureUserSubscription(userId);
     await createSession(userId);
-    return privateJson({ ok: true });
+    jar.delete("adpulse_premium30");
+    return privateJson({ ok: true, promoApplied });
   } catch (error) {
     if (error instanceof z.ZodError) return jsonError("invalid_google_credential", 400);
     console.error("Google auth failed", error);
