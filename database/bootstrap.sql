@@ -47,3 +47,12 @@ CREATE TABLE IF NOT EXISTS tracker_events (
   INDEX idx_tracker_events_user_type_date (user_id, event_type, created_at),
   INDEX idx_tracker_events_slug_date (slug, created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS user_promo_redemptions (
+  user_id VARCHAR(255) NOT NULL PRIMARY KEY,
+  email VARCHAR(250) NOT NULL,
+  promo_code VARCHAR(40) NOT NULL,
+  redeemed_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_user_promo_email (email),
+  INDEX idx_user_promo_code (promo_code)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
