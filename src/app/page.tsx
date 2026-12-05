@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getSessionUserId } from "@/lib/session";
 
 export const metadata: Metadata = {
-  title: "Tracking de liens et analyse de campagnes publicitaires",
+  title: "Tracking de liens et analyse de campagnes publicitaires | GetAdPulse",
   description: "Bien plus qu'un raccourcisseur de liens : AdPulse suit vos clics, analyse vos campagnes et vous aide à développer votre activité.",
   alternates: { canonical: "/" },
 };
@@ -35,7 +35,7 @@ export default async function HomePage() {
             {
               "@context": "https://schema.org",
               "@type": "Organization",
-              name: "AdPulse",
+              name: "GetAdPulse",
               url: "https://getadpulse.site",
               logo: "https://getadpulse.site/icon.svg",
             },
@@ -92,7 +92,7 @@ export default async function HomePage() {
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <a href="/inscription" className="btn btn-primary btn-lg rounded-xl px-7">Créer mon compte gratuitement <span aria-hidden>→</span></a>
-            <a href="#features" className="btn btn-ghost btn-lg rounded-xl">Découvrir getAdPulse</a>
+            <a href="#features" className="btn btn-ghost btn-lg rounded-xl">Découvrir GetAdPulse</a>
           </div>
           <p className="mt-4 text-xs text-base-content/50">Sans carte bancaire · Mise en place simple</p>
         </div>
@@ -128,7 +128,7 @@ export default async function HomePage() {
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-sm font-bold uppercase tracking-[.2em] text-primary">Nos campagnes en chiffres</p>
             <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Nous mesurons aussi nos propres campagnes.</h2>
-            <p className="mt-4 leading-7 text-base-content/65">Chez getAdPulse, nous croyons aux décisions basées sur les données. Nous analysons nos propres publicités pour comprendre nos performances et améliorer nos actions. Voici le bilan des 30 derniers jours.</p>
+            <p className="mt-4 leading-7 text-base-content/65">Chez GetAdPulse, nous croyons aux décisions basées sur les données. Nous analysons nos propres publicités pour comprendre nos performances et améliorer nos actions. Voici le bilan des 30 derniers jours.</p>
           </div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <article className="rounded-2xl border border-base-300/70 bg-base-100 p-6 shadow-sm"><p className="text-sm font-semibold text-base-content/55">Dépenses publicitaires</p><p className="mt-2 text-3xl font-black">9,31 $</p><p className="mt-1 text-xs text-base-content/45">Sur 9 publicités · 30 derniers jours</p></article>
@@ -145,10 +145,10 @@ export default async function HomePage() {
       <section className="mx-auto max-w-7xl px-5 py-20 lg:px-8">
         <div className="overflow-hidden rounded-3xl bg-primary px-7 py-10 text-primary-content shadow-xl sm:px-12 sm:py-14">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-sm font-bold uppercase tracking-[.2em] text-primary-content/70">La communauté getAdPulse</p>
-            <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Près de 1 000 e-commerçants et marketeurs ont déjà approuvé getAdPulse.</h2>
+            <p className="text-sm font-bold uppercase tracking-[.2em] text-primary-content/70">La communauté GetAdPulse</p>
+            <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Près de 1 000 e-commerçants et marketeurs ont déjà approuvé GetAdPulse.</h2>
             <p className="mt-5 text-base leading-7 text-primary-content/85">Rejoignez celles et ceux qui veulent mieux comprendre leurs campagnes, suivre leurs liens et prendre leurs décisions à partir de données concrètes.</p>
-            <a href="/inscription" className="btn mt-8 rounded-xl border-0 bg-base-100 px-7 text-primary hover:bg-base-200">Rejoindre getAdPulse <span aria-hidden>→</span></a>
+            <a href="/inscription" className="btn mt-8 rounded-xl border-0 bg-base-100 px-7 text-primary hover:bg-base-200">Rejoindre GetAdPulse <span aria-hidden>→</span></a>
           </div>
         </div>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
@@ -185,7 +185,7 @@ export default async function HomePage() {
 
       <footer className="border-t border-base-300 bg-base-100">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-8 text-sm text-base-content/55 sm:flex-row sm:items-center sm:justify-between lg:px-8">
-          <div className="flex flex-col gap-1"><span className="font-bold text-base-content">getAdPulse</span><span className="text-xs">Une meilleure lecture de vos performances, à chaque clic.</span></div><div className="flex flex-wrap items-center gap-4"><a href="/guide-optimisation" className="hover:text-primary">Guide d'optimisation</a><a href="mailto:joeltech91@gmail.com" className="hover:text-primary">Besoin d’aide ? joeltech91@gmail.com</a><span>© {new Date().getFullYear()} getAdPulse. Tous droits réservés.</span></div>
+          <div className="flex flex-col gap-1"><span className="font-bold text-base-content">GetAdPulse</span><span className="text-xs">Une meilleure lecture de vos performances, à chaque clic.</span></div><div className="flex flex-wrap items-center gap-4"><a href="/guide-optimisation" className="hover:text-primary">Guide d'optimisation</a><a href="mailto:joeltech91@gmail.com" className="hover:text-primary">Besoin d’aide ? joeltech91@gmail.com</a><span>© {new Date().getFullYear()} GetAdPulse. Tous droits réservés.</span></div>
         </div>
       </footer>
     </main>
