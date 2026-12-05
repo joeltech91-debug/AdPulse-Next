@@ -7,11 +7,11 @@ const siteUrl = "https://getadpulse.site";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "AdPulse – Suivi de liens et analyse publicitaire",
-    template: "%s | AdPulse",
+    default: "GetAdPulse – Suivi de liens et analyse publicitaire",
+    template: "%s | GetAdPulse",
   },
-  description: "AdPulse vous aide à raccourcir et suivre vos liens, mesurer les clics et conversions, analyser vos campagnes publicitaires et mieux maîtriser vos dépenses marketing.",
-  applicationName: "AdPulse",
+  description: "GetAdPulse vous aide à raccourcir et suivre vos liens, mesurer les clics et conversions, analyser vos campagnes publicitaires et mieux maîtriser vos dépenses marketing.",
+  applicationName: "GetAdPulse",
   keywords: [
     "AdPulse",
     "tracking de liens",
@@ -33,15 +33,15 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: siteUrl,
-    siteName: "AdPulse",
-    title: "AdPulse – Suivi de liens et analyse publicitaire",
-    description: "Suivez vos liens, mesurez vos campagnes et comprenez vos performances marketing avec AdPulse.",
+    siteName: "GetAdPulse",
+    title: "GetAdPulse – Suivi de liens et analyse publicitaire",
+    description: "Suivez vos liens, mesurez vos campagnes et comprenez vos performances marketing avec GetAdPulse.",
     locale: "fr_FR",
   },
   twitter: {
     card: "summary",
-    title: "AdPulse – Suivi de liens et analyse publicitaire",
-    description: "Suivez vos liens, mesurez vos campagnes et comprenez vos performances marketing avec AdPulse.",
+    title: "GetAdPulse – Suivi de liens et analyse publicitaire",
+    description: "Suivez vos liens, mesurez vos campagnes et comprenez vos performances marketing avec GetAdPulse.",
   },
   robots: {
     index: true,
