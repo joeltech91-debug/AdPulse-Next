@@ -28,6 +28,13 @@ Le client Prisma n'est pas utilisé sur cette branche : l'accès SQL direct évi
 
 Les abonnements payants durent 30 jours selon le comportement actuel. À expiration, le compte revient à l'offre gratuite. Les anciens abonnements payants encore valides conservent leur accès legacy jusqu'à leur expiration.
 
+## Promotion PREMIUM30
+- URL d'invitation : `/offre/premium30`.
+- Accorde 30 jours du forfait Advanced (19 $) aux nouveaux comptes créés avec e-mail, Google ou Facebook.
+- Une contrainte SQL unique limite l'utilisation à une fois par compte et par adresse e-mail.
+- La promotion n'active aucun paiement ni renouvellement automatique ; à l'expiration, le compte revient au forfait Free.
+- Appliquer `database/migrations/20261204_add_premium30_promo.sql` avant de déployer le code. Le même schéma est inclus dans `database/bootstrap.sql` pour les bases de staging.
+
 ## Variables d'environnement
 Le fichier `.env.example` est un modèle sans secrets. Utiliser `.env.local` localement et les variables privées de l'hébergeur en production.
 
