@@ -1,3 +1,10 @@
+-- One seven-day Advanced trial per email/account; this table is additive.
+CREATE TABLE IF NOT EXISTS subscription_trial_claims (
+  email VARCHAR(250) NOT NULL PRIMARY KEY,
+  user_id VARCHAR(255) NOT NULL UNIQUE,
+  claimed_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 -- AdPulse Next bootstrap for a COPY/STAGING database only.
 -- Existing user_Tracker_Link and link_Tracker_Link tables are retained as-is.
 -- Run only after checking whether these tables already exist.
