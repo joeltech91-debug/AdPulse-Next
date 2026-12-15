@@ -2,6 +2,7 @@ import { ensureUserSubscription } from "@/lib/subscriptions";
 import { randomBytes } from "node:crypto";
 import { db } from "@/lib/db";
 import { createSession, isSessionConfigured } from "@/lib/session";
+import { grantSignupTrial } from "@/lib/trial";
 import { jsonError, privateJson } from "@/lib/http";
 import type { RowDataPacket } from "mysql2/promise";
 import { z } from "zod";
@@ -69,6 +70,7 @@ export async function POST(request: Request) {
           "INSERT INTO user_subscriptions (user_id,plan,status,links_limit,clicks_limit,clicks_used,analytics_enabled,period_started_at) VALUES (?,'free','active',1,30,0,FALSE,NOW())",
           [userId],
         );
+        await grantSignupTrial(conn, userId, email);
         await conn.commit();
       } catch (error) {
         await conn.rollback();
