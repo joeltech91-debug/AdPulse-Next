@@ -103,31 +103,29 @@ export async function DELETE(request: Request) {
   const conn = await db.getConnection();
   try {
     await conn.beginTransaction();
-
-    // Lock by both slug and owner: a user can never delete another user's link.
-    const [owned] = await conn.execute<RowDataPacket[]>(
-      "SELECT id, slug FROM link_Tracker_Link WHERE slug=? AND user_id=? FOR UPDATE",
-      [slug, userId]
-    );
-    if (!owned[0]) {
-      await conn.rollback();
-      return jsonError("link_not_found", 404);
-    }
-
-    // Remove records tied to this link in the same transaction so no orphaned
-    // campaign or tracking-event rows are left behind.
-    await conn.execute("DELETE FROM ad_campaigns WHERE slug=? AND user_id=?", [slug, userId]);
-    await conn.execute("DELETE FROM tracker_events WHERE slug=? AND user_id=?", [slug, userId]);
     const [deleted] = await conn.execute(
       "DELETE FROM link_Tracker_Link WHERE slug=? AND user_id=?",
       [slug, userId]
     );
     if (Number((deleted as { affectedRows?: number }).affectedRows || 0) !== 1) {
       await conn.rollback();
-      return jsonError("link_delete_failed", 500);
+      return jsonError("link_not_found", 404);
+    }
+    await conn.commit();
+
+    // Ancillary tables can be absent on older installations. Their cleanup
+    // must never prevent the primary link from being deleted.
+    try {
+      await db.execute("DELETE FROM ad_campaigns WHERE slug=? AND user_id=?", [slug, userId]);
+    } catch (error) {
+      console.warn("related campaign cleanup skipped", error);
+    }
+    try {
+      await db.execute("DELETE FROM tracker_events WHERE slug=? AND user_id=?", [slug, userId]);
+    } catch (error) {
+      console.warn("related tracking-event cleanup skipped", error);
     }
 
-    await conn.commit();
     return privateJson({ deleted: true, slug });
   } catch (e) {
     await conn.rollback();
