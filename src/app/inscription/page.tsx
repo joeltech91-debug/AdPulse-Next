@@ -3,7 +3,7 @@
 import GoogleSignIn from "@/components/google-sign-in";
 import FacebookSignIn from "@/components/facebook-sign-in";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const fieldClass = "mt-2 block min-h-12 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-base text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-violet-500 focus:bg-white focus:ring-4 focus:ring-violet-100";
 
@@ -16,6 +16,11 @@ export default function RegisterPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [isTrial, setIsTrial] = useState(false);
+
+  useEffect(() => {
+    setIsTrial(new URLSearchParams(window.location.search).get("offre") === "essai");
+  }, []);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -81,9 +86,9 @@ export default function RegisterPage() {
           <div className="w-full max-w-xl">
             <div className="mb-7 lg:hidden"><Link href="/" className="text-2xl font-bold text-slate-900 no-underline">Ad<span className="text-violet-600">Pulse</span></Link></div>
             <header className="mb-7">
-              <p className="text-xs font-semibold text-violet-700">Démarrez gratuitement</p>
-              <h1 id="register-title" className="mt-2 text-3xl font-bold text-slate-950 sm:text-4xl">Créez votre compte.</h1>
-              <p className="mt-3 text-sm leading-6 text-slate-500 sm:text-base">Suivez vos liens, mesurez vos campagnes et comprenez votre audience.</p>
+              <p className="text-xs font-semibold text-violet-700">{isTrial ? "Offre spéciale" : "Démarrez gratuitement"}</p>
+              <h1 id="register-title" className="mt-2 text-3xl font-bold text-slate-950 sm:text-4xl">{isTrial ? "7 jours d’Advanced offerts." : "Créez votre compte."}</h1>
+              <p className="mt-3 text-sm leading-6 text-slate-500 sm:text-base">{isTrial ? "Profitez de toutes les fonctionnalités Advanced pendant 7 jours, sans carte bancaire. À la fin de l’essai, choisissez un abonnement pour continuer." : "Suivez vos liens, mesurez vos campagnes et comprenez votre audience."}</p>
               <div className="mt-5 flex flex-wrap gap-2 text-xs font-bold text-violet-800 lg:hidden">
                 <span className="rounded-full bg-violet-50 px-3 py-2">✓ 1 lien gratuit</span>
                 <span className="rounded-full bg-violet-50 px-3 py-2">✓ 30 clics inclus</span>
@@ -115,13 +120,13 @@ export default function RegisterPage() {
                 <input type="checkbox" className="checkbox checkbox-primary checkbox-sm" checked={showPassword} onChange={e => setShowPassword(e.target.checked)} />
                 Afficher les mots de passe
               </label>
-              <button type="submit" disabled={busy} className="flex min-h-13 w-full items-center justify-center gap-2 rounded-xl bg-violet-600 px-5 py-3 text-base font-semibold text-white shadow-lg shadow-violet-200/80 transition hover:-translate-y-0.5 hover:bg-violet-700 hover:shadow-violet-300/70 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-violet-300 disabled:cursor-not-allowed disabled:opacity-60">{busy ? "Création du compte…" : "Créer mon compte gratuit"} {!busy && <span aria-hidden="true">→</span>}</button>
+              <button type="submit" disabled={busy} className="flex min-h-13 w-full items-center justify-center gap-2 rounded-xl bg-violet-600 px-5 py-3 text-base font-semibold text-white shadow-lg shadow-violet-200/80 transition hover:-translate-y-0.5 hover:bg-violet-700 hover:shadow-violet-300/70 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-violet-300 disabled:cursor-not-allowed disabled:opacity-60">{busy ? "Création du compte…" : isTrial ? "Activer mes 7 jours gratuits" : "Créer mon compte gratuit"} {!busy && <span aria-hidden="true">→</span>}</button>
             </form>
             <div className="my-5 flex items-center gap-3 text-[11px] font-semibold text-slate-400"><span className="h-px flex-1 bg-slate-200" />ou continuer avec<span className="h-px flex-1 bg-slate-200" /></div>
             <GoogleSignIn />
             <div className="mt-3"><FacebookSignIn /></div>
             <p className="mt-7 text-center text-sm text-slate-500">Déjà inscrit ? <Link className="font-semibold text-violet-700 underline-offset-4 hover:underline" href="/connexion">Se connecter</Link></p>
-            <p className="mt-4 text-center text-xs leading-5 text-slate-400">En créant un compte, vous pourrez commencer avec l'offre gratuite AdPulse.</p>
+            <p className="mt-4 text-center text-xs leading-5 text-slate-400">{isTrial ? "Essai réservé aux nouvelles inscriptions via cette offre. Après 7 jours, l’abonnement Advanced coûte 19 $ pour 30 jours." : "En créant un compte, vous pourrez commencer avec l’offre gratuite AdPulse."}</p>
           </div>
         </section>
       </div>
