@@ -28,6 +28,8 @@ Le client Prisma n'est pas utilisé sur cette branche : l'accès SQL direct évi
 
 Les abonnements payants durent 30 jours selon le comportement actuel. À expiration, le compte revient à l'offre gratuite. Les anciens abonnements payants encore valides conservent leur accès legacy jusqu'à leur expiration.
 
+L'URL `/essai-7-jours` attribue aux nouveaux comptes inscrits depuis ce parcours un essai Advanced de 7 jours (valeur catalogue 19 $, sans paiement initial). À expiration, le compte revient à Free et doit souscrire à un forfait payant pour continuer. La table additive `subscription_trial_claims` limite l'essai à une utilisation par adresse e-mail.
+
 ## Variables d'environnement
 Le fichier `.env.example` est un modèle sans secrets. Utiliser `.env.local` localement et les variables privées de l'hébergeur en production.
 
@@ -55,7 +57,7 @@ Ne jamais committer de mot de passe, clé API, jeton OAuth, `.env` ou `.env.loca
 ## Garde-fous de migration
 Aucune migration destructive n'est autorisée. Ne pas exécuter `DROP`, `TRUNCATE`, `prisma migrate reset` ni recréer les tables historiques.
 
-Le script `database/bootstrap.sql` ne crée que les tables additives d'abonnement et d'événements via `CREATE TABLE IF NOT EXISTS`. L'exécuter uniquement sur une copie/staging après comparaison des colonnes réelles.
+Le script `database/bootstrap.sql` ne crée que les tables additives d'abonnement, d'essai et d'événements via `CREATE TABLE IF NOT EXISTS`. L'exécuter uniquement sur une copie/staging après comparaison des colonnes réelles.
 
 ## État et limites
 - Le workflow GitHub Actions n'a pas encore obtenu de runner ; typecheck, lint et build restent à confirmer.

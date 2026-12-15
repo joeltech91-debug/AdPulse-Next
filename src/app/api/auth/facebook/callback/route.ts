@@ -5,6 +5,7 @@ import type { RowDataPacket } from "mysql2/promise";
 import { db } from "@/lib/db";
 import { ensureUserSubscription } from "@/lib/subscriptions";
 import { createSession } from "@/lib/session";
+import { grantSignupTrial } from "@/lib/trial";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -86,6 +87,7 @@ export async function GET(request: Request) {
           "INSERT INTO user_subscriptions (user_id,plan,status,links_limit,clicks_limit,clicks_used,analytics_enabled,period_started_at) VALUES (?,'free','active',1,30,0,FALSE,NOW())",
           [userId],
         );
+        await grantSignupTrial(connection, userId, email);
         await connection.commit();
       } catch (error) {
         await connection.rollback();
