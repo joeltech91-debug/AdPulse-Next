@@ -2,7 +2,7 @@
 
 ## Architecture
 - Next.js App Router : interface React et Route Handlers HTTP.
-- MySQL : accès serveur via `mysql2/promise`, en réutilisant les tables historiques (`user_Tracker_Link`, `link_Tracker_Link`, `user_subscriptions`, `pending_subscription_payments`, `tracker_events`, `user_meta_ad_connect`).
+- MySQL : accès serveur via `mysql2/promise`, avec `user_Tracker_Link`, `link_Tracker_Link`, `user_subscriptions`, `pending_subscription_payments` et `tracker_events`. La table `user_meta_ad_connect` reste utilisée par l'intégration Meta.
 - Sessions : cookie signé HS256, HttpOnly, Secure en production.
 - Validation : Zod ; mots de passe bcrypt compatibles avec les hash bcrypt historiques.
 - UI : Tailwind CSS 4 + DaisyUI 5.
@@ -31,7 +31,7 @@ L'accès SQL direct est volontaire : le schéma historique n'est pas encore intr
 - `GET /api/meta/connect`, `/callback`, `/ads`
 
 ## Base de données : migration sans destruction
-Les tables de compte et de liens existantes ne sont jamais recréées ni supprimées. Le script `database/bootstrap.sql` ne contient que des `CREATE TABLE IF NOT EXISTS` pour les tables d'abonnement et d'événements. L'exécuter uniquement sur une copie/staging après comparaison des structures. Ne jamais lancer `prisma migrate reset`, DROP, TRUNCATE ou une migration destructive sur la base en production.
+Le script `database/bootstrap.sql` contient des `CREATE TABLE IF NOT EXISTS` pour les tables de compte, de liens, d'abonnement, d'essai et de tracking. La migration `database/migrations/20261222_create_core_auth_and_links.sql` crée les deux tables cœur `user_Tracker_Link` et `link_Tracker_Link` sur une base neuve. `IF NOT EXISTS` préserve les tables déjà présentes sans modifier leur structure. Ne jamais lancer `prisma migrate reset`, DROP ou TRUNCATE sur la base en production.
 
 Les requêtes utilisent les noms de colonnes historiques observés dans le backend Go. Confirmer les colonnes et types exacts sur une sauvegarde avant la bascule.
 
