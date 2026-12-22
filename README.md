@@ -57,7 +57,7 @@ Ne jamais committer de mot de passe, clé API, jeton OAuth, `.env` ou `.env.loca
 ## Garde-fous de migration
 Aucune migration destructive n'est autorisée. Ne pas exécuter `DROP`, `TRUNCATE`, `prisma migrate reset` ni recréer les tables historiques.
 
-Le script `database/bootstrap.sql` ne crée que les tables additives d'abonnement, d'essai et d'événements via `CREATE TABLE IF NOT EXISTS`. L'exécuter uniquement sur une copie/staging après comparaison des colonnes réelles.
+Le script `database/bootstrap.sql` crée les tables de comptes (`user_Tracker_Link`), de liens (`link_Tracker_Link`), d'abonnements, d'essai et d'événements avec `CREATE TABLE IF NOT EXISTS`. Il est prévu pour une base neuve ou staging ; sur une base déjà utilisée, `IF NOT EXISTS` préserve les tables existantes sans modifier leur structure. La migration `database/migrations/20261222_create_core_auth_and_links.sql` crée uniquement les deux tables cœur manquantes sur une base neuve.
 
 ## État et limites
 - Le workflow GitHub Actions n'a pas encore obtenu de runner ; typecheck, lint et build restent à confirmer.
