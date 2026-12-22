@@ -19,6 +19,7 @@ if (typeof connectionOptions !== "string" &&
 }
 
 const sql = await readFile(new URL("./bootstrap.sql", import.meta.url), "utf8");
+const targetCollation = "utf8mb4_0900_ai_ci";
 let connection;
 
 try {
@@ -30,6 +31,7 @@ try {
       user: decodeURIComponent(url.username),
       password: decodeURIComponent(url.password),
       database: decodeURIComponent(url.pathname.slice(1)),
+      charset: "utf8mb4",
       multipleStatements: true,
     });
   } else {
@@ -39,8 +41,23 @@ try {
     });
   }
 
+  await connection.query(`SET NAMES utf8mb4 COLLATE ${targetCollation}`);
   await connection.query(sql);
-  console.log("AdPulse : bootstrap MySQL exécuté. Les tables existantes n'ont pas été supprimées ni vidées.");
+
+  // Normalize every table in the selected application database so string
+  // comparisons never mix utf8mb4_0900_ai_ci and utf8mb4_unicode_ci.
+  const [tables] = await connection.query(
+    "SHOW FULL TABLES WHERE Table_type = 'BASE TABLE'"
+  );
+  for (const row of tables) {
+    const tableName = row[Object.keys(row)[0]];
+    const escapedTableName = "`" + String(tableName).replace(/`/g, "``") + "`";
+    await connection.query(
+      `ALTER TABLE ${escapedTableName} CONVERT TO CHARACTER SET utf8mb4 COLLATE ${targetCollation}`
+    );
+  }
+
+  console.log(`AdPulse : bootstrap exécuté et ${tables.length} table(s) harmonisée(s) en ${targetCollation}. Aucune table ni donnée n'a été supprimée.`);
 } catch (error) {
   console.error("Échec du bootstrap MySQL :", error.message);
   process.exitCode = 1;
