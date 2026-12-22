@@ -29,7 +29,7 @@ try {
       port: Number(url.port || 3306),
       user: decodeURIComponent(url.username),
       password: decodeURIComponent(url.password),
-      database: decodeURIComponent(url.pathname.replace(/^\\//, "")),
+      database: decodeURIComponent(url.pathname.slice(1)),
       multipleStatements: true,
     });
   } else {
