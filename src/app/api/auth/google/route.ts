@@ -67,7 +67,7 @@ export async function POST(request: Request) {
           [userId, last || first, first, full, email],
         );
         await conn.execute(
-          "INSERT INTO user_subscriptions (user_id,plan,status,links_limit,clicks_limit,clicks_used,analytics_enabled,period_started_at) VALUES (?,'free','active',1,30,0,FALSE,NOW())",
+          "INSERT INTO user_subscriptions (user_id,plan,status,links_limit,clicks_limit,clicks_used,analytics_enabled,period_started_at) VALUES (?,'free','active',2,500,0,FALSE,NOW())",
           [userId],
         );
         await grantSignupTrial(conn, userId, email);
