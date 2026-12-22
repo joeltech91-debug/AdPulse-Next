@@ -22,9 +22,22 @@ const sql = await readFile(new URL("./bootstrap.sql", import.meta.url), "utf8");
 let connection;
 
 try {
-  connection = typeof connectionOptions === "string"
-    ? await mysql.createConnection({ uri: connectionOptions, multipleStatements: true })
-    : await mysql.createConnection({ ...connectionOptions, multipleStatements: true });
+  if (typeof connectionOptions === "string") {
+    const url = new URL(connectionOptions);
+    connection = await mysql.createConnection({
+      host: url.hostname,
+      port: Number(url.port || 3306),
+      user: decodeURIComponent(url.username),
+      password: decodeURIComponent(url.password),
+      database: decodeURIComponent(url.pathname.replace(/^\\//, "")),
+      multipleStatements: true,
+    });
+  } else {
+    connection = await mysql.createConnection({
+      ...connectionOptions,
+      multipleStatements: true,
+    });
+  }
 
   await connection.query(sql);
   console.log("AdPulse : bootstrap MySQL exécuté. Les tables existantes n'ont pas été supprimées ni vidées.");
