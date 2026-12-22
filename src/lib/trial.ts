@@ -29,8 +29,8 @@ export async function grantSignupTrial(connection: PoolConnection, userId: strin
   if (!("affectedRows" in result) || Number(result.affectedRows) !== 1) return false;
 
   await connection.execute(
-    `UPDATE user_subscriptions SET plan='advanced',status='active',links_limit=20,
-      clicks_limit=1250,clicks_used=0,analytics_enabled=TRUE,period_started_at=NOW(),
+    `UPDATE user_subscriptions SET plan='advanced',status='active',links_limit=50,
+      clicks_limit=300000,clicks_used=0,analytics_enabled=TRUE,period_started_at=NOW(),
       expires_at=DATE_ADD(NOW(),INTERVAL ${TRIAL_DAYS} DAY) WHERE user_id=?`,
     [userId],
   );
