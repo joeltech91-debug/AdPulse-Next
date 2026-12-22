@@ -31,7 +31,7 @@ export async function recordClick(request: Request, slug: string, userId: string
     await conn.beginTransaction();
     // Downgrade an expired paid plan before evaluating this redirect's quota.
     await conn.execute(`UPDATE user_subscriptions
-      SET plan='free',status='active',links_limit=1,clicks_limit=30,clicks_used=0,
+      SET plan='free',status='active',links_limit=2,clicks_limit=500,clicks_used=0,
           analytics_enabled=FALSE,period_started_at=NOW(),expires_at=NULL
       WHERE user_id=? AND plan<>'free' AND expires_at IS NOT NULL AND expires_at<=NOW()`,[userId]);
     await conn.execute(`UPDATE user_Tracker_Link u JOIN user_subscriptions s ON s.user_id=u.id
