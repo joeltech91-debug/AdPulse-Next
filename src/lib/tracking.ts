@@ -40,7 +40,7 @@ export async function recordClick(request: Request, slug: string, userId: string
     await conn.execute(`UPDATE user_subscriptions
       SET clicks_used=0,period_started_at=NOW()
       WHERE user_id=? AND (period_started_at IS NULL OR period_started_at<=NOW()-INTERVAL 30 DAY)
-        AND (expires_at IS NULL OR expires_at>NOW())`,[userId]);
+        AND plan<>'lifetime' AND (expires_at IS NULL OR expires_at>NOW())`,[userId]);
     const [subs] = await conn.execute<RowDataPacket[]>("SELECT clicks_limit, clicks_used FROM user_subscriptions WHERE user_id=? FOR UPDATE", [userId]);
     const subscription = subs[0];
     if (!subscription) { await conn.rollback(); return; }
