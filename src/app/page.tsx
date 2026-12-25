@@ -36,21 +36,21 @@ const plans = [
     featured: false,
   },
   {
+    name: "Starter",
+    price: "3 $",
+    period: " · paiement unique · 30 jours",
+    description: "Un accès complet aux Analytics pendant 30 jours, payé une seule fois.",
+    features: ["Jusqu’à 7 liens", "Jusqu’à 70 000 clics", "Tableau de bord Analytics", "Accès pendant 30 jours", "Une seule acquisition par compte"],
+    action: "Acheter une fois",
+    featured: true,
+  },
+  {
     name: "Advanced",
     price: "19 $",
     period: " / 30 jours",
     description: "Le meilleur équilibre pour les vendeurs en ligne et marketeurs actifs.",
     features: ["Jusqu’à 50 liens", "Jusqu’à 300 000 clics", "Tableau de bord Analytics", "Analyse des performances", "Suivi des conversions configurées", "Données de trafic et rapports"],
     action: "Choisir Advanced",
-    featured: true,
-  },
-  {
-    name: "Starter Lifetime",
-    price: "3 $",
-    period: " · paiement unique",
-    description: "Une formule accessible, payée une seule fois.",
-    features: ["Jusqu’à 7 liens", "Jusqu’à 70 000 clics", "Tableau de bord Analytics", "Accès sans expiration", "Une seule acquisition par compte"],
-    action: "Acheter une fois",
     featured: false,
   },
   {
@@ -66,7 +66,7 @@ const plans = [
 
 const faqs = [
   { q: "À quoi sert GetAdPulse ?", a: "GetAdPulse vous aide à suivre les liens que vous partagez dans vos publicités, publications et messages. Vous pouvez mesurer les clics et, avec les forfaits Analytics, mieux comprendre les sources et les performances de votre trafic." },
-  { q: "Est-ce seulement un raccourcisseur de liens ?", a: "Non. Vous pouvez créer des liens courts, mais l’objectif est aussi de mesurer leur activité et de mieux lire les résultats de vos actions marketing. Les forfaits Advanced et Unlimited incluent les fonctionnalités Analytics." },
+  { q: "Est-ce seulement un raccourcisseur de liens ?", a: "Non. Vous pouvez créer des liens courts, mais l’objectif est aussi de mesurer leur activité et de mieux lire les résultats de vos actions marketing. Les forfaits Advanced, Unlimited et Starter incluent les fonctionnalités Analytics." },
   { q: "Comment savoir quelle publicité apporte des visiteurs ?", a: "Créez un lien distinct pour chaque publicité ou utilisez des paramètres UTM cohérents. Vous pourrez ensuite comparer les visites et les sources disponibles dans vos statistiques." },
   { q: "GetAdPulse peut-il suivre les achats et les prospects ?", a: "Oui, si les événements de conversion sont correctement configurés sur votre site ou votre parcours de vente. Vous pouvez alors suivre des événements comme un achat, une inscription ou une demande de contact. GetAdPulse ne devine pas automatiquement les ventes réalisées en dehors d’un suivi configuré." },
   { q: "Que signifie la détection des robots ?", a: "Certains clics peuvent provenir de robots, d’outils automatiques ou de visites répétées. Les indicateurs de trafic suspect vous aident à distinguer ces signaux des visites habituelles ; ils ne garantissent pas l’élimination de toute fraude." },
@@ -232,7 +232,7 @@ export default async function HomePage() {
         <div className="mx-auto grid max-w-6xl items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-5">
           {plans.map((plan) => (
             <article key={plan.name} className={`card relative border bg-base-100 ${plan.featured ? "border-primary shadow-xl shadow-primary/10 ring-2 ring-primary" : "border-base-300 shadow-sm"}`}>
-              {plan.featured && <span className="badge badge-primary absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap">Le plus choisi</span>}
+              {plan.featured && <span className="badge badge-primary absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap">{plan.name === "Starter" ? "Offre spéciale" : "Le plus choisi"}</span>}
               <div className="card-body p-6">
                 <h3 className="text-lg font-black">{plan.name}</h3>
                 <p className="min-h-12 text-sm leading-6 text-base-content/55">{plan.description}</p>
@@ -242,12 +242,12 @@ export default async function HomePage() {
                 <ul className="mt-2 flex-1 space-y-3 text-sm">
                   {plan.features.map((item) => <li key={item} className="flex gap-2"><span className="font-black text-success">✓</span><span>{item}</span></li>)}
                 </ul>
-                <a href={plan.name === "Starter Lifetime" && signedIn ? "/api/payments/lifetime" : "/inscription"} className={`btn mt-5 rounded-xl ${plan.featured ? "btn-primary" : "btn-outline btn-primary"}`}>{plan.action}</a>
+                <a href={plan.name === "Starter" && signedIn ? "/api/payments/lifetime" : "/inscription"} className={`btn mt-5 rounded-xl ${plan.featured ? "btn-primary" : "btn-outline btn-primary"}`}>{plan.action}</a>
               </div>
             </article>
           ))}
         </div>
-        <p className="mt-6 text-center text-xs text-base-content/50">Les forfaits payants sont valables 30 jours. Les fonctionnalités Analytics sont incluses dans Advanced, Unlimited et Starter Lifetime. Starter Lifetime est un achat unique sans renouvellement.</p>
+        <p className="mt-6 text-center text-xs text-base-content/50">Les forfaits payants sont valables 30 jours. Les fonctionnalités Analytics sont incluses dans Advanced, Unlimited et Starter. Starter est un achat unique valable 30 jours, sans renouvellement et disponible une seule fois par compte.</p>
       </section>
 
       <section id="faq" className="border-y border-base-300/70 bg-base-200/50 py-20">
