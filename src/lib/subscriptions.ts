@@ -15,8 +15,8 @@ export async function ensureUserSubscription(userId: string) {
   await db.execute(`UPDATE user_subscriptions
     SET clicks_used=0,period_started_at=NOW()
     WHERE user_id=? AND (period_started_at IS NULL OR period_started_at<=NOW()-INTERVAL 30 DAY)
-      AND (expires_at IS NULL OR expires_at>NOW())`,[userId]);
+      AND plan<>'lifetime' AND (expires_at IS NULL OR expires_at>NOW())`,[userId]);
   await db.execute(`UPDATE user_Tracker_Link u JOIN user_subscriptions s ON s.user_id=u.id
     SET u.status=CASE WHEN s.plan='standard' THEN 2 WHEN s.plan='advanced' THEN 3
-      WHEN s.plan='unlimited' THEN 4 ELSE 1 END WHERE u.id=?`,[userId]);
+      WHEN s.plan='unlimited' THEN 4 WHEN s.plan='lifetime' THEN 5 ELSE 1 END WHERE u.id=?`,[userId]);
 }
