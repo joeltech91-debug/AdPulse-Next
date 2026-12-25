@@ -18,5 +18,5 @@ export async function ensureUserSubscription(userId: string) {
       AND plan<>'lifetime' AND (expires_at IS NULL OR expires_at>NOW())`,[userId]);
   await db.execute(`UPDATE user_Tracker_Link u JOIN user_subscriptions s ON s.user_id=u.id
     SET u.status=CASE WHEN s.plan='standard' THEN 2 WHEN s.plan='advanced' THEN 3
-      WHEN s.plan='unlimited' THEN 4 WHEN s.plan='lifetime' THEN 5 ELSE 1 END WHERE u.id=?`,[userId]);
+      WHEN s.plan='unlimited' THEN 4 WHEN s.plan IN ('starter','lifetime') THEN 5 ELSE 1 END WHERE u.id=?`,[userId]);
 }
