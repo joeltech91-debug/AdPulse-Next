@@ -40,8 +40,9 @@ export async function POST(request: Request, context: { params: Promise<{ plan: 
     if (!users[0]) return jsonError("user_not_found", 404);
 
     const appUrl = (
-      process.env.MY_URL ||
       process.env.NEXT_PUBLIC_APP_URL ||
+      process.env.FRONT ||
+      process.env.MY_URL ||
       new URL(request.url).origin
     ).replace(/\/$/, "");
 
