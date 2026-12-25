@@ -24,9 +24,10 @@ Le client Prisma n'est pas utilisé sur cette branche : l'accès SQL direct évi
 | Free | 1 | 1 | 30 | Non |
 | Standard – 9 $ | 2 | 5 | 350 | Non |
 | Advanced – 19 $ | 3 | 20 | 1 250 | Oui |
+| Starter – 3 $ (achat unique, 30 jours) | 5 | 7 | 70 000 | Oui |
 | Unlimited – 59 $ | 4 | Illimité | Illimité | Oui |
 
-Les abonnements payants durent 30 jours selon le comportement actuel. À expiration, le compte revient à l'offre gratuite. Les anciens abonnements payants encore valides conservent leur accès legacy jusqu'à leur expiration.
+Les abonnements payants durent 30 jours selon le comportement actuel. Starter coûte 3 $, se paie une seule fois par compte et n'est pas renouvelable ; ses droits expirent après 30 jours. À expiration, le compte revient à l'offre gratuite. Les anciens abonnements payants encore valides conservent leur accès legacy jusqu'à leur expiration.
 
 L'URL `/essai-7-jours` attribue aux nouveaux comptes inscrits depuis ce parcours un essai Advanced de 7 jours (valeur catalogue 19 $, sans paiement initial). À expiration, le compte revient à Free et doit souscrire à un forfait payant pour continuer. La table additive `subscription_trial_claims` limite l'essai à une utilisation par adresse e-mail.
 
