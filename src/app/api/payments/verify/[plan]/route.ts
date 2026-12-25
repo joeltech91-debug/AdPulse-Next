@@ -6,7 +6,7 @@ import type { RowDataPacket } from "mysql2/promise";
 
 export async function GET(request: Request, context: { params: Promise<{ plan: string }> }) {
   const { plan } = await context.params;
-  const front = (process.env.FRONT || process.env.NEXT_PUBLIC_APP_URL || new URL(request.url).origin).replace(/\/$/,"");
+  const front = (process.env.NEXT_PUBLIC_APP_URL || process.env.FRONT || process.env.MY_URL || new URL(request.url).origin).replace(/\/$/,"");
   const fail = (status: string) => NextResponse.redirect(`${front}/dashboard?payment=${status}`,303);
   if (!isPlanCode(plan) || plan === "free") return fail("unauthorized");
   const cartId = (await cookies()).get("panier_id")?.value;
