@@ -63,7 +63,15 @@ export async function POST(request: Request, context: { params: Promise<{ plan: 
       cache: "no-store",
     });
 
-    if (!response.ok) return jsonError("payment_provider_error", 502);
+    if (!response.ok) {
+      const providerError = (await response.text()).slice(0, 1500);
+      console.error("payment provider rejected checkout", {
+        plan,
+        httpStatus: response.status,
+        responseBody: providerError,
+      });
+      return jsonError("payment_provider_error", 502);
+    }
 
     const data = z
       .object({ redirectUrl: z.url(), cart: z.object({ id: z.string().min(1) }) })
