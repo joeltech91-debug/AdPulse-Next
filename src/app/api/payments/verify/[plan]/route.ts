@@ -23,7 +23,7 @@ export async function GET(request: Request, context: { params: Promise<{ plan: s
     const conn = await db.getConnection();
     try {
       await conn.beginTransaction();
-      if (plan === "lifetime") {
+      if (plan === "starter") {
         const [claimed] = await conn.execute<RowDataPacket[]>("SELECT user_id FROM lifetime_offer_claims WHERE user_id=? FOR UPDATE",[pending[0].user_id]);
         if (claimed.length) { await conn.rollback(); return fail("already_used"); }
         await conn.execute("INSERT INTO lifetime_offer_claims (user_id,cart_id) VALUES (?,?)",[pending[0].user_id,cartId]);
