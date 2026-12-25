@@ -231,7 +231,7 @@ export default async function HomePage() {
         </div>
         <div className="mx-auto grid max-w-6xl items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-5">
           {plans.map((plan) => (
-            <article key={plan.name} className={`card relative border bg-base-100 ${plan.featured ? "border-primary shadow-xl shadow-primary/10 ring-2 ring-primary" : "border-base-300 shadow-sm"}`}>
+            <article key={plan.name} className={`card relative border bg-base-100 ${plan.featured ? "z-10 border-primary shadow-2xl shadow-primary/20 ring-2 ring-primary xl:scale-[1.04]" : "border-base-300 shadow-sm"}`}>
               {plan.featured && <span className="badge badge-primary absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap">{plan.name === "Starter" ? "Offre spéciale" : "Le plus choisi"}</span>}
               <div className="card-body p-6">
                 <h3 className="text-lg font-black">{plan.name}</h3>
