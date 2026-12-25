@@ -45,6 +45,15 @@ const plans = [
     featured: true,
   },
   {
+    name: "Starter Lifetime",
+    price: "3 $",
+    period: " · paiement unique",
+    description: "Une formule accessible, payée une seule fois.",
+    features: ["Jusqu’à 7 liens", "Jusqu’à 70 000 clics", "Tableau de bord Analytics", "Accès sans expiration", "Une seule acquisition par compte"],
+    action: "Acheter une fois",
+    featured: false,
+  },
+  {
     name: "Unlimited",
     price: "59 $",
     period: " / 30 jours",
@@ -220,7 +229,7 @@ export default async function HomePage() {
           <h2 className="mt-3 text-3xl font-black sm:text-4xl">Choisissez le forfait qui accompagne votre activité</h2>
           <p className="mt-4 text-base-content/60">Des prix simples et des limites claires. Commencez gratuitement, puis évoluez selon vos besoins.</p>
         </div>
-        <div className="mx-auto grid max-w-6xl items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="mx-auto grid max-w-6xl items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-5">
           {plans.map((plan) => (
             <article key={plan.name} className={`card relative border bg-base-100 ${plan.featured ? "border-primary shadow-xl shadow-primary/10 ring-2 ring-primary" : "border-base-300 shadow-sm"}`}>
               {plan.featured && <span className="badge badge-primary absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap">Le plus choisi</span>}
@@ -238,7 +247,7 @@ export default async function HomePage() {
             </article>
           ))}
         </div>
-        <p className="mt-6 text-center text-xs text-base-content/50">Les forfaits payants sont valables 30 jours. Les fonctionnalités Analytics sont incluses dans Advanced et Unlimited.</p>
+        <p className="mt-6 text-center text-xs text-base-content/50">Les forfaits payants sont valables 30 jours. Les fonctionnalités Analytics sont incluses dans Advanced, Unlimited et Starter Lifetime. Starter Lifetime est un achat unique sans renouvellement.</p>
       </section>
 
       <section id="faq" className="border-y border-base-300/70 bg-base-200/50 py-20">
