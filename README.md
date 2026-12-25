@@ -5,7 +5,7 @@ Application full-stack AdPulse basée sur Next.js, Tailwind CSS et DaisyUI.
 ## Objectifs
 - Remplacer progressivement le frontend Vue/Vite et l'API Go par Next.js App Router.
 - Conserver la base MySQL existante et ses données.
-- Préserver les liens courts, clics, conversions, analytics, abonnements, paiements, Google et Meta.
+- Préserver les liens courts, clics, conversions, analytics, abonnements, paiements et l’authentification Google. L’intégration Meta Ads reste désactivée dans l’interface actuelle.
 - Garder les dépôts historiques intacts pendant la migration.
 
 ## Architecture réellement utilisée sur cette branche
@@ -52,8 +52,8 @@ Ne jamais committer de mot de passe, clé API, jeton OAuth, `.env` ou `.env.loca
 - Dashboard et gestion de liens courts.
 - Redirection et tracking clics, mobile/desktop, bots et visiteurs répétitifs.
 - Quotas et plans, checkout et confirmation serveur avant activation.
-- Analytics résumé, live, fraude, conversions et rapport JSON.
-- OAuth Meta et lecture des annonces.
+- Analytics : résumé, activité live, fraude, conversions, géographie, acquisition et export CSV.
+- Intégration Meta Ads non activée actuellement : la route de connexion renvoie explicitement un statut 410.
 
 ## Garde-fous de migration
 Aucune migration destructive n'est autorisée. Ne pas exécuter `DROP`, `TRUNCATE`, `prisma migrate reset` ni recréer les tables historiques.
