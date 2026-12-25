@@ -43,7 +43,8 @@ Le fichier `.env.example` est un modèle sans secrets. Utiliser `.env.local` loc
 | `ID_PRODUIT_19`, `ID_PRODUIT_59` | Identifiants des produits Advanced (19 $) et Unlimited (59 $) ; valeurs de secours intégrées si absentes. |
 | `FRONT`, `MY_URL` | URL publique de l'application et URL de callback. |
 | `GOOGLE_CLIENT_ID`, `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | Vérification serveur et bouton Google. |
-| `META_APP_ID`, `META_APP_SECRET`, `META_REDIRECT_URI` | OAuth Meta. Le secret reste côté serveur. |
+| `FACEBOOK_APP_ID`, `FACEBOOK_APP_SECRET`, `FACEBOOK_REDIRECT_URI` | Connexion des utilisateurs avec Facebook ; le secret reste côté serveur. |
+| `META_APP_ID`, `META_APP_SECRET`, `META_REDIRECT_URI` | Ancienne intégration Meta Ads, actuellement désactivée dans l’interface. |
 
 Ne jamais committer de mot de passe, clé API, jeton OAuth, `.env` ou `.env.local`. Les identifiants Meta historiques doivent être confirmés dans la console Meta avant déploiement.
 
