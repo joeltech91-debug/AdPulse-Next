@@ -12,7 +12,7 @@ const products: Record<string, string | undefined> = {
   standard: process.env.ID_PRODUIT,
   advanced: "c8dec53d-aac0-4d40-bd94-0574dcf99cbf",
   unlimited: "87b79ab6-ad20-4d6d-b219-6d8ab831ef6e",
-  lifetime: "674f5548-8090-43a3-8c67-7735f130754a",
+  starter: "674f5548-8090-43a3-8c67-7735f130754a",
 };
 
 export async function POST(request: Request, context: { params: Promise<{ plan: string }> }) {
@@ -22,7 +22,7 @@ export async function POST(request: Request, context: { params: Promise<{ plan: 
   const { plan } = await context.params;
   if (!isPlanCode(plan) || plan === "free") return jsonError("invalid_plan", 400);
 
-  if (plan === "lifetime") {
+  if (plan === "starter") {
     const [claimed] = await db.execute<RowDataPacket[]>("SELECT user_id FROM lifetime_offer_claims WHERE user_id=? LIMIT 1", [userId]);
     if (claimed.length) return jsonError("lifetime_offer_already_used", 409);
   }
