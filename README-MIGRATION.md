@@ -14,8 +14,8 @@ L'accès SQL direct est volontaire : le schéma historique n'est pas encore intr
 - Connexion Google via vérification serveur du jeton Google (composant bouton côté interface encore à raccorder).
 - Tableau de bord responsive : création, liste, modification et suppression de liens.
 - Redirection des slugs `/link/[slug]`, comptage clics, mobile/desktop, détection UA bot et visiteur répétitif par empreinte hachée.
-- Quotas de liens et de clics, plans Free/9/19/59 et statut 1/2/3/4.
-- Checkout des trois abonnements, vérification auprès du fournisseur avant activation, callback et mise à jour transactionnelle.
+- Quotas de liens et de clics, plans Free, Standard, Starter, Advanced et Unlimited (statuts historiques 1 à 5).
+- Checkout des quatre offres payantes, vérification auprès du fournisseur avant activation, callback et mise à jour transactionnelle ; Starter est limité à un achat par compte et expire après 30 jours.
 - Résumé Analytics, activité live, indicateurs de trafic suspect, conversions et rapport JSON.
 - Connexion Meta OAuth, stockage du token et lecture des comptes/publicités.
 - Écrans connexion, inscription, dashboard et analytics.
