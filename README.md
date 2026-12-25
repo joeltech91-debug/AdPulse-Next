@@ -21,9 +21,9 @@ Le client Prisma n'est pas utilisé sur cette branche : l'accès SQL direct évi
 
 | Offre | Status historique | Liens | Clics | Analytics |
 |---|---:|---:|---:|---|
-| Free | 1 | 1 | 30 | Non |
-| Standard – 9 $ | 2 | 5 | 350 | Non |
-| Advanced – 19 $ | 3 | 20 | 1 250 | Oui |
+| Free | 1 | 2 | 500 | Non |
+| Standard – 9 $ | 2 | 10 | 10 000 | Non |
+| Advanced – 19 $ | 3 | 50 | 300 000 | Oui |
 | Starter – 3 $ (achat unique, 30 jours) | 5 | 7 | 70 000 | Oui |
 | Unlimited – 59 $ | 4 | Illimité | Illimité | Oui |
 
@@ -39,8 +39,8 @@ Le fichier `.env.example` est un modèle sans secrets. Utiliser `.env.local` loc
 | `DATABASE_URL` ou `DB_HOST/DB_PORT/DB_USER/DB_PASSWORD/DB_DATABASE` | Connexion MySQL serveur. |
 | `AUTH_SECRET` | Secret de signature des sessions, 32 caractères aléatoires minimum. |
 | `API_URL`, `API_KEY` | Fournisseur de paiement. Vérifier le format exact de `API_URL` avec le fournisseur avant production ; ne pas supposer que le chemin `/checkout` doit être ajouté. |
-| `ID_PRODUIT` | Produit 9 $ ; conserver la variable existante sans identifiant codé en dur. |
-| `ID_PRODUIT_19`, `ID_PRODUIT_59` | Produits 19 $ et 59 $. |
+| `ID_PRODUIT` | Identifiant du produit Standard à 9 $. |
+| `ID_PRODUIT_19`, `ID_PRODUIT_59` | Identifiants des produits Advanced (19 $) et Unlimited (59 $) ; valeurs de secours intégrées si absentes. |
 | `FRONT`, `MY_URL` | URL publique de l'application et URL de callback. |
 | `GOOGLE_CLIENT_ID`, `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | Vérification serveur et bouton Google. |
 | `META_APP_ID`, `META_APP_SECRET`, `META_REDIRECT_URI` | OAuth Meta. Le secret reste côté serveur. |
