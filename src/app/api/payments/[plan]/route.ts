@@ -6,12 +6,12 @@ import type { RowDataPacket } from "mysql2/promise";
 import { z } from "zod";
 import { NextResponse } from "next/server";
 
-// L'identifiant du forfait 9 $ reste configurable via ID_PRODUIT.
-// Les identifiants des forfaits 19 $ et 59 $ sont fixes.
+// Les identifiants des offres existantes restent configurables côté serveur.
+// Starter conserve l'identifiant produit communiqué pour cette offre.
 const products: Record<string, string | undefined> = {
   standard: process.env.ID_PRODUIT,
-  advanced: "c8dec53d-aac0-4d40-bd94-0574dcf99cbf",
-  unlimited: "87b79ab6-ad20-4d6d-b219-6d8ab831ef6e",
+  advanced: process.env.ID_PRODUIT_19 || "c8dec53d-aac0-4d40-bd94-0574dcf99cbf",
+  unlimited: process.env.ID_PRODUIT_59 || "87b79ab6-ad20-4d6d-b219-6d8ab831ef6e",
   starter: "674f5548-8090-43a3-8c67-7735f130754a",
 };
 
