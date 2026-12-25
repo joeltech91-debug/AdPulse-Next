@@ -30,7 +30,7 @@ export async function GET(request: Request, context: { params: Promise<{ plan: s
       }
       await conn.execute(`INSERT INTO user_subscriptions (user_id,plan,status,links_limit,clicks_limit,clicks_used,analytics_enabled,period_started_at,expires_at)
         VALUES (?,?,'active',?,?,0,?,NOW(),DATE_ADD(NOW(),INTERVAL 30 DAY))
-        ON DUPLICATE KEY UPDATE plan=VALUES(plan),status='active',links_limit=VALUES(links_limit),clicks_limit=VALUES(clicks_limit),clicks_used=0,analytics_enabled=VALUES(analytics_enabled),period_started_at=NOW(),expires_at=VALUES(expires_at)`,[pending[0].user_id,plan,config.linksLimit,config.clicksLimit,config.analytics,plan]);
+        ON DUPLICATE KEY UPDATE plan=VALUES(plan),status='active',links_limit=VALUES(links_limit),clicks_limit=VALUES(clicks_limit),clicks_used=0,analytics_enabled=VALUES(analytics_enabled),period_started_at=NOW(),expires_at=VALUES(expires_at)`,[pending[0].user_id,plan,config.linksLimit,config.clicksLimit,config.analytics]);
       await conn.execute("UPDATE user_Tracker_Link SET status=?,is_active_date=DATE_ADD(NOW(),INTERVAL 30 DAY) WHERE id=?",[config.status,pending[0].user_id]);
       await conn.execute("DELETE FROM pending_subscription_payments WHERE cart_id=?",[cartId]);
       await conn.commit();
