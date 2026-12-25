@@ -242,7 +242,7 @@ export default async function HomePage() {
                 <ul className="mt-2 flex-1 space-y-3 text-sm">
                   {plan.features.map((item) => <li key={item} className="flex gap-2"><span className="font-black text-success">✓</span><span>{item}</span></li>)}
                 </ul>
-                <a href="/inscription" className={`btn mt-5 rounded-xl ${plan.featured ? "btn-primary" : "btn-outline btn-primary"}`}>{plan.action}</a>
+                <a href={plan.name === "Starter Lifetime" && signedIn ? "/api/payments/lifetime" : "/inscription"} className={`btn mt-5 rounded-xl ${plan.featured ? "btn-primary" : "btn-outline btn-primary"}`}>{plan.action}</a>
               </div>
             </article>
           ))}
